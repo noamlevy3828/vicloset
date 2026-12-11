@@ -5,7 +5,9 @@
 import type { Item, Look, Profile } from '../db';
 import { CAT, type GroupKey, type Occasion, type Season } from '../taxonomy';
 import { FORMALITY, OCCASION_RULES } from './style';
-import { HARMONY_HE, inPalette, isNeutral, lch, pairHarmony } from './colors';
+import { deltaE, HARMONY_HE, inPalette, isNeutral, lch, outfitContrast, pairHarmony, SEASON_CONTRAST } from './colors';
+import { FABRIC, fabricFit, isHotHumid, QUIET_PATTERNS, SHOE_TROUSER, type ShoeTone, type TrouserTone } from './wear';
+import { climateTips, MODESTY_NOTE, modestyBlocks, SPECIAL, stricter, type ModestyLevel } from './israel';
 import { bandOf, type Weather } from './weather';
 
 export interface Suggestion {
@@ -21,6 +23,7 @@ export interface EngineResult {
   missing: string[];      // what the closet lacks for this occasion and weather
   needLayer: boolean;
   tip: string;
+  notes: string[];        // occasion, modesty and climate notes for today
 }
 
 const g = (it: Item): GroupKey => CAT[it.category]?.group ?? 'acc';
@@ -38,6 +41,28 @@ const STYLE_LIKES: Record<string, string[]> = {
   edgy: ['jacket', 'boots', 'jeans', 'tshirt'],
   preppy: ['polo', 'shirt', 'sweater', 'pants', 'flats', 'blazer', 'belt']
 };
+
+// colour families used by the shoe/trouser matrix (I: hue and lightness bands)
+function trouserTone(it: Item): TrouserTone | null {
+  if (it.category === 'jeans') return 'denim';
+  const { L, C, h } = lch(main(it));
+  if (L > 85 && C < 12) return 'white';
+  if (L < 22 && C < 12) return 'black';
+  if (C < 10) return L < 40 ? 'charcoal' : 'grey';
+  if (h > 200 && h < 290 && L < 45) return 'navy';
+  if (h > 85 && h < 140 && C < 40) return 'olive';
+  if (h > 40 && h < 100) return L < 45 ? 'brown' : 'tan';
+  return null;
+}
+function shoeTone(it: Item): ShoeTone | null {
+  const { L, C, h } = lch(main(it));
+  if (L > 85 && C < 15) return 'white';
+  if (L < 22 && C < 15) return 'black';
+  if ((h < 30 || h > 340) && L < 45) return 'burgundy';
+  if (h >= 30 && h < 100) return L < 40 ? 'darkbrown' : 'tan';
+  return null;
+}
+const whitish = (it: Item) => { const { L, C } = lch(main(it)); return L > 88 && C < 12; };
 
 function weatherSeason(w: Weather): Season {
   return w.max >= 26 ? 'summer' : w.max >= 18 ? 'mid' : 'winter';
@@ -62,15 +87,22 @@ function fitsWeather(it: Item, season: Season, w: Weather) {
 }
 
 export function suggest(opts: {
-  items: Item[]; occasion: Occasion; weather: Weather; profile: Profile; history: Look[]; count?: number; seed?: number;
+  items: Item[]; occasion: Occasion; weather: Weather; profile: Profile; history: Look[]; count?: number; seed?: number; special?: string;
 }): EngineResult {
-  const { occasion, weather: w, profile: p, history, count = 3, seed = 0 } = opts;
+  const { weather: w, profile: p, history, count = 3, seed = 0 } = opts;
+  const sp = opts.special ? SPECIAL[opts.special] : undefined;
+  const occasion: Occasion = sp?.base ?? opts.occasion;
+  const fem = (p.cuts[0] ?? 'fem') === 'fem';
+  const modesty: ModestyLevel = stricter(p.modesty ?? 'none', sp?.modesty ?? 'none');
+  const blocked = new Set([...modestyBlocks(modesty, fem), ...(sp?.avoidCats ?? [])]);
+  const hotHumid = isHotHumid(w.feels, w.humidity);
+  const petite = !!p.heightCm && p.heightCm < (fem ? 160 : 170);
   const season = weatherSeason(w);
   const band = bandOf(w.feels);
   const needLayer = w.min < 19 || w.feels < 20;
   const tooHotForLayer = w.feels >= 27 && w.min >= 22;
 
-  const pool = opts.items.filter(it => !it.inLaundry && fitsOccasion(it, occasion));
+  const pool = opts.items.filter(it => !it.inLaundry && !blocked.has(it.category) && fitsOccasion(it, occasion));
   const byWeather = pool.filter(it => fitsWeather(it, season, w));
   const strict = (grp: GroupKey) => byWeather.filter(it => g(it) === grp);
   const loose = (grp: GroupKey) => pool.filter(it => g(it) === grp);
@@ -145,10 +177,17 @@ export function suggest(opts: {
     else if (loud.size === 0) reasons.push({ w: 0.6, text: 'כולו בגוונים ניטרליים: נקי ובטוח, וקל להוסיף לו אקססורי אחד בולט.' });
     else if (loud.size === 1) reasons.push({ w: 0.9, text: 'צבע אחד בולט על בסיס ניטרלי: הכלל הכי בטוח בסטיילינג.' });
 
-    // patterns: one statement at most
-    const pats = items.filter(i => i.pattern && i.pattern !== 'solid').length;
-    if (pats > 1) score -= 0.9;
-    else if (pats === 1) { score += 0.2; reasons.push({ w: 0.5, text: 'פריט אחד עם דוגמה, וכל השאר חלק: הדוגמה מקבלת את הבמה.' }); }
+    // patterns: one statement; two only from different families that share a colour (S)
+    const patterned = items.filter(i => i.pattern && i.pattern !== 'solid' && g(i) !== 'shoes');
+    const pats = patterned.length;
+    if (pats === 1) { score += 0.2; reasons.push({ w: 0.5, text: 'פריט אחד עם דוגמה, וכל השאר חלק: הדוגמה מקבלת את הבמה.' }); }
+    else if (pats === 2) {
+      const [a, b] = patterned;
+      const shared = a.colors.some(x => b.colors.some(y => deltaE(x.hex, y.hex) < 20));
+      if (a.pattern === b.pattern) score -= 1.2;
+      else if (shared && (QUIET_PATTERNS.includes(a.pattern) || QUIET_PATTERNS.includes(b.pattern))) { score += 0.1; reasons.push({ w: 0.7, text: 'שתי דוגמאות שונות עם צבע משותף, ואחת מהן שקטה: שילוב דוגמאות שעובד.' }); }
+      else score -= shared ? 0.4 : 0.9;
+    } else if (pats > 2) score -= 1.5;
 
     // formality should be consistent
     const fs = items.filter(i => g(i) !== 'shoes').map(form);
@@ -204,6 +243,49 @@ export function suggest(opts: {
       if (['apple', 'oval'].includes(p.bodyShape) && Math.abs(tl - bl) < 15) { score += 0.3; reasons.push({ w: 0.7, text: 'גוונים קרובים למעלה ולמטה יוצרים קו אנכי ארוך.' }); }
     }
 
+    // personal contrast (S): match the outfit's light/dark spread to the person's
+    if (p.season) {
+      const oc = outfitContrast(items.filter(i => g(i) !== 'shoes').map(main));
+      if (oc === SEASON_CONTRAST[p.season]) { score += 0.3; reasons.push({ w: 0.55, text: `ניגודיות ${({ low: 'עדינה', medium: 'בינונית', high: 'חזקה' } as const)[oc]} בין הפריטים, כמו הניגודיות הטבעית שלך.` }); }
+    }
+    // petite: a long unbroken column of colour (S)
+    if (petite && top && bot && Math.abs(lch(main(top)).L - lch(main(bot)).L) < 12) { score += 0.3; reasons.push({ w: 0.75, text: 'גוונים קרובים מלמעלה עד למטה מאריכים את הגזרה.' }); }
+
+    // shoes against trousers (S matrix, Bespoke Unit / Sartoro)
+    const shoe = items.find(i => g(i) === 'shoes');
+    if (shoe && bot) {
+      const tt = trouserTone(bot), st = shoeTone(shoe);
+      if (tt && st) {
+        const m = SHOE_TROUSER[tt][st];
+        score += (m - 1) * 0.4;
+        if (m === 2 && ['work', 'evening', 'event'].includes(occasion) && !['white'].includes(st)) reasons.push({ w: 0.6, text: 'צבע הנעליים מתאים לצבע המכנס, כמו בכללי החייטות הקלאסיים.' });
+      }
+    }
+
+    // fabrics, when the user recorded them (moisture data S; scores I)
+    let fab = 0, bestFab: Item | undefined;
+    for (const it of items) { const f = fabricFit(it.fabric, w.feels, w.humidity); fab += f; if (f >= 1 && !bestFab) bestFab = it; }
+    score += fab * 0.5;
+    if (hotHumid && bestFab) reasons.push({ w: 0.85, text: `${bestFab.name} מ${FABRIC[bestFab.fabric!].he}: הבד הכי נעים בחום ובלחות של היום.` });
+
+    // the specific occasion
+    if (sp) {
+      const big = items.filter(i => ['top', 'bottom', 'onepiece', 'outer'].includes(g(i)));
+      if (sp.avoidWhite && big.some(whitish)) score -= 3;
+      if (sp.preferWhite && big.some(whitish)) { score += 0.9; reasons.push({ w: 1.2, text: `לבן, כמו שנהוג ב${sp.he}.` }); }
+      if (sp.subdued) {
+        const loudOnes = big.filter(i => !isNeutral(main(i)) && lch(main(i)).C > 40).length;
+        score -= loudOnes * 0.8;
+        if (!loudOnes) reasons.push({ w: 0.9, text: 'צבעים שקטים, כמו שמתאים לאירוע.' });
+      }
+      if (sp.interview) {
+        const orange = big.some(i => { const c = lch(main(i)); return c.h > 35 && c.h < 75 && c.C > 40; });
+        if (orange) score -= 1;
+        const calm = big.filter(i => { const c = lch(main(i)); return (c.h > 200 && c.h < 290) || c.C < 10; }).length;
+        if (calm >= 2) { score += 0.4; reasons.push({ w: 0.9, text: 'כחול, נייבי ואפור נתפסים הכי מקצועיים בראיונות.' }); }
+      }
+    }
+
     // weather
     if (items.some(i => g(i) === 'outer')) {
       if (needLayer) reasons.push({ w: 0.7, text: `שכבה עליונה, כי ${w.min < w.feels - 3 ? 'בבוקר ובערב מתקרר' : 'קריר היום'} (${w.min}° עד ${w.max}°).` });
@@ -248,10 +330,16 @@ export function suggest(opts: {
   const titles = ['הבחירה הראשונה', 'אפשרות שנייה', 'משהו אחר'];
   picked.forEach((l, i) => { l.title = titles[i] ?? `לוק ${i + 1}`; });
 
+  const notes = [
+    ...(sp?.tips ?? []),
+    ...(modesty !== 'none' ? [MODESTY_NOTE[modesty]] : []),
+    ...climateTips(w).map(c => c.he)
+  ];
   return {
     looks: picked,
     missing,
     needLayer,
+    notes,
     tip: `${band.he} היום: ${band.tips}.${w.rain >= 50 ? ' צפוי גשם, כדאי מעיל עם ברדס ונעליים סגורות.' : ''}`
   };
 }

@@ -3,11 +3,16 @@ import { CATEGORIES, CAT, GROUPS, OCCASIONS, PATTERNS, SEASONS, type Occasion, t
 import { NAMED_COLORS } from '../ai/colors';
 import type { ItemColor } from '../db';
 import { useState } from 'react';
+import { FABRIC } from '../knowledge/wear';
+
+// the fabrics people most often know from the label
+const COMMON_FABRICS = ['linen', 'cotton-light', 'jersey', 'denim', 'viscose', 'lyocell', 'polyester', 'chiffon', 'silk', 'fineknit', 'wool', 'leather'];
 
 export interface FormValue {
   name: string;
   category: string;
   pattern: string;
+  fabric?: string;
   colors: ItemColor[];
   occasions: Occasion[];
   seasons: Season[];
@@ -78,6 +83,15 @@ export function ItemForm({ value, onChange, guesses = [] }: { value: FormValue; 
         <div className="chips" role="radiogroup">
           {PATTERNS.map(p => <button key={p.key} type="button" role="radio" aria-checked={value.pattern === p.key} className={`chip ${value.pattern === p.key ? 'on' : ''}`} onClick={() => set({ pattern: p.key })}>{p.he}</button>)}
         </div>
+      </div>
+
+      <div className="field">
+        <span className="label">בד <span className="small">(לא חובה, מהתווית)</span></span>
+        <div className="chips" role="radiogroup" aria-label="בד">
+          {COMMON_FABRICS.map(k => <button key={k} type="button" role="radio" aria-checked={value.fabric === k} className={`chip ${value.fabric === k ? 'on' : ''}`} onClick={() => set({ fabric: value.fabric === k ? undefined : k })}>{FABRIC[k].he}</button>)}
+        </div>
+        {value.fabric && FABRIC[value.fabric].hot === 'best' && <span className="small">מעולה לקיץ הלח.</span>}
+        {value.fabric && ['poor', 'no'].includes(FABRIC[value.fabric].hot) && <span className="small">חם בקיץ הישראלי. אמליץ עליו בימים קרירים.</span>}
       </div>
 
       <div className="field">

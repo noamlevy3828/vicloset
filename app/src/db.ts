@@ -1,6 +1,7 @@
 import Dexie, { type Table } from 'dexie';
 import type { Occasion, Season } from './taxonomy';
-import type { BodyShape, CutSet, Measurements } from './knowledge/body';
+import type { BodyShape, CutSet, FaceShape, Measurements, Neck, Shoulders, Torso } from './knowledge/body';
+import type { ModestyLevel } from './knowledge/israel';
 import type { Season as SeasonKey } from './knowledge/colors';
 import type { Destination, Place, TripWx } from './knowledge/weather';
 import type { Outfit, TripPlan } from './knowledge/pack';
@@ -18,6 +19,7 @@ export interface Item {
   category: string;     // key in CATEGORIES
   colors: ItemColor[];
   pattern: string;
+  fabric?: string;      // key in FABRICS, optional
   occasions: Occasion[];
   seasons: Season[];
   inLaundry: boolean;
@@ -64,6 +66,13 @@ export interface Profile {
   bodyMask?: Blob;                    // hair/face/skin/clothes map of bodyPhoto, made on the phone
   avatarHead?: Blob;                  // head cut out of bodyPhoto, for the look-alike avatar
   avatar?: { skin?: string; hair?: string; hairStyle?: 'short' | 'long'; ownFace?: boolean };
+  faceShape?: FaceShape;
+  torso?: Torso;
+  shoulders?: Shoulders;
+  neck?: Neck;
+  plus?: boolean;
+  fullBust?: boolean;
+  modesty?: ModestyLevel;           // opt-in; occasions can raise it
   styles: string[];
   loveColors: string[];
   avoidColors: string[];

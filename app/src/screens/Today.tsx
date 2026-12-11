@@ -1,3 +1,4 @@
+import { SPECIALS } from '../knowledge/israel';
 import { useEffect, useMemo, useState } from 'react';
 import { db, getProfile, newId, saveSettings, today, type Item, type Look, type Profile, type Settings } from '../db';
 import { say } from '../i18n';
@@ -23,6 +24,7 @@ export function Today({ settings, go, notify }: { settings: Settings; go: (r: Ro
   const profile = useLive<Profile | null>(() => getProfile(), [], null);
   const history = useLive(() => db.looks.toArray(), [], [] as Look[]);
   const [occasion, setOccasion] = useState<Occasion>('casual');
+  const [special, setSpecial] = useState('');
   const [weather, setWeather] = useState<Weather>(() => estimateWeather());
   const [askPlace, setAskPlace] = useState(false);
   const [seed, setSeed] = useState(0);
@@ -37,9 +39,9 @@ export function Today({ settings, go, notify }: { settings: Settings; go: (r: Ro
   // computed when the occasion, weather or seed changes; liking or wearing a look
   // updates the database but does not reshuffle the cards on screen
   const ready = !!items && !!profile;
-  const result = useMemo(() => (ready ? suggest({ items: items!, occasion, weather, profile: profile!, history, seed }) : null),
+  const result = useMemo(() => (ready ? suggest({ items: items!, occasion, weather, profile: profile!, history, seed, special: special || undefined }) : null),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [ready, items?.length, occasion, weather, seed]);
+    [ready, items?.length, occasion, special, weather, seed]);
 
   if (!items || !profile) return null;
 
@@ -79,13 +81,25 @@ export function Today({ settings, go, notify }: { settings: Settings; go: (r: Ro
 
       <div className="chips" role="radiogroup" aria-label="לאן יוצאים">
         {DAY_OCCASIONS.map(o => (
-          <button key={o} role="radio" aria-checked={occasion === o} className={`chip ${occasion === o ? 'on' : ''}`} onClick={() => { setOccasion(o); setSeed(0); }}>
+          <button key={o} role="radio" aria-checked={occasion === o} className={`chip ${occasion === o ? 'on' : ''}`} onClick={() => { setOccasion(o); setSpecial(''); setSeed(0); }}>
             {OCCASIONS.find(x => x.key === o)!.he}
+          </button>
+        ))}
+      </div>
+      <div className="chips scroll" role="radiogroup" aria-label="אירוע מיוחד" style={{ marginTop: 8 }}>
+        <span className="small" style={{ alignSelf: 'center', whiteSpace: 'nowrap' }}>או בדיוק:</span>
+        {SPECIALS.map(x => (
+          <button key={x.key} role="radio" aria-checked={special === x.key} className={`chip sm ${special === x.key ? 'on' : ''}`}
+            onClick={() => { const on = special !== x.key; setSpecial(on ? x.key : ''); setOccasion(on ? x.base : 'casual'); setSeed(0); }}>
+            {x.he}
           </button>
         ))}
       </div>
 
       {result && <p className="small wxtip">{weather.estimated && !settings.place ? 'עוד לא בחרת מקום, אז זו הערכה לפי העונה. ' : ''}{result.tip}</p>}
+      {result && result.notes.length > 0 && (
+        <ul className="list small notes" aria-label="טיפים להיום">{result.notes.map(n => <li key={n}>{n}</li>)}</ul>
+      )}
 
       {items.length === 0 ? (
         <div className="empty">
@@ -95,7 +109,7 @@ export function Today({ settings, go, notify }: { settings: Settings; go: (r: Ro
         </div>
       ) : result && result.looks.length === 0 ? (
         <div className="empty">
-          <b>חסרים פריטים ללוק {OCCASIONS.find(x => x.key === occasion)!.he}</b>
+          <b>חסרים פריטים ללוק {special ? SPECIALS.find(x => x.key === special)!.he : OCCASIONS.find(x => x.key === occasion)!.he}</b>
           <p className="sub">{result.missing.length ? `כדי להרכיב לוק ${s('תוסיף', 'תוסיפי', 'כדאי להוסיף')}: ${result.missing.join(', ')}.` : 'נסו אירוע אחר, או הוציאו פריטים מהכביסה.'}</p>
           <button className="btn primary" onClick={() => go({ name: 'add' })}>{Icon.camera()}להוסיף פריט</button>
         </div>

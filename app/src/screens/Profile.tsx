@@ -10,6 +10,7 @@ import { NAMED_COLORS } from '../ai/colors';
 import { shrink } from '../ai/process';
 import type { Route } from '../App';
 import { TryOnSetup } from '../tryon/TryOnSetup';
+import { MoreAboutMe, StyleGuide } from './ProfileMore';
 
 type Section = 'summary' | 'cuts' | 'body' | 'colors' | 'style';
 type S = (m: string, f: string, p: string) => string;
@@ -54,14 +55,18 @@ export function ProfileScreen({ settings, go }: { settings: Settings; go: (r: Ro
       <BodyCard p={profile} onEdit={() => setSection(done.cuts ? 'body' : 'cuts')} />
       <ColorsCard p={profile} items={items} onEdit={() => setSection('colors')} />
       <StyleCard p={profile} onEdit={() => setSection('style')} onCuts={() => setSection('cuts')} />
+      <MoreAboutMe p={profile} s={s} />
       <TryOnSetup p={profile} s={s} />
 
       <section className="panel">
         <div className="sec-row"><h2 className="h2">מה חם עכשיו</h2><span className="small">עודכן {TRENDS.updated.split('-').reverse().join('/')}</span></div>
         <div className="chips">{TRENDS.colors.map(c => <span key={c.he} className="chip static"><span className="sw" style={{ background: c.hex }} />{c.he}</span>)}</div>
         <ul className="list">{TRENDS.pieces.map(x => <li key={x}>{x}</li>)}</ul>
-        <p className="small">{TRENDS.note}</p>
+        <p className="small"><b>נשאר לאורך זמן:</b> {TRENDS.lasting.join(', ')}. <b>חולף:</b> {TRENDS.fleeting.join(', ')}.</p>
+        <p className="small">{TRENDS.warning} {TRENDS.note}</p>
       </section>
+
+      <StyleGuide p={profile} />
     </main>
   );
 }

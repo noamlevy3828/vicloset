@@ -111,25 +111,76 @@ export const SHAPE = Object.fromEntries(SHAPES.map(s => [s.key, s])) as Record<B
 
 export interface Measurements { shoulders?: number; chest?: number; waist?: number; hips?: number }
 
-/** Classifies by circumference ratios (cm). Approximate: the user can always pick another shape. */
+/**
+ * Women's cuts: FFIT thresholds (Simmons et al., via Calculator.net; S), on
+ * differences in inches. Without a high-hip measurement, spoon and bottom
+ * hourglass fold into the nearest shape. Men's cuts: research has no validated
+ * test, so these ratio thresholds are our proposal (I). Approximate either
+ * way: moving the tape changes the result, so the user can always pick.
+ */
 export function classifyShape(m: Measurements, set: CutSet): BodyShape | null {
-  const top = Math.max(m.chest ?? 0, m.shoulders ?? 0);
   const { waist, hips } = m;
-  if (!top || !waist || !hips) return null;
   if (set === 'fem') {
-    if (waist >= top * 0.9 && waist >= hips * 0.9) return 'apple';
-    if (Math.abs(top - hips) / hips <= 0.05 && waist <= Math.min(top, hips) * 0.75) return 'hourglass';
-    if (hips > top * 1.05) return 'pear';
-    if (top > hips * 1.05) return 'inverted';
+    const bust = m.chest ?? m.shoulders;
+    if (!bust || !waist || !hips) return null;
+    const B = bust / 2.54, W = waist / 2.54, H = hips / 2.54;
+    if (W >= B * 0.9 && W >= H * 0.9) return 'apple';                       // FFIT lists apple/oval without a rule (I)
+    if (B - H <= 1 && H - B < 3.6 && (B - W >= 9 || H - W >= 10)) return 'hourglass';
+    if (B - H > 1 && B - H < 10 && B - W >= 9) return 'hourglass';          // top hourglass
+    if (H - B >= 3.6 && H - B < 10 && H - W >= 9) return 'hourglass';       // bottom hourglass
+    if (H - B >= 3.6) return 'pear';
+    if (B - H >= 3.6) return 'inverted';
     return 'rectangle';
   }
-  if (waist > top) return 'oval';
-  if (hips > top * 1.03) return 'triangle';
-  const r = top / waist;
-  if (r >= 1.25) return 'm-inverted';
-  if (r >= 1.08) return 'trapezoid';
+  const S = m.shoulders ?? m.chest, C = m.chest ?? m.shoulders;
+  if (!S || !C || !waist || !hips) return null;
+  if (waist >= C) return 'oval';
+  if (hips > S) return 'triangle';
+  if (S / waist >= 1.4 || C - waist >= 25) return 'm-inverted';
+  if (S / waist >= 1.2) return 'trapezoid';
   return 'm-rectangle';
 }
+
+// ---------- proportion modifiers: stack on top of the shape ----------
+export type Torso = 'long' | 'short' | 'balanced';
+export type Shoulders = 'broad' | 'narrow' | 'balanced';
+export type Neck = 'short' | 'long' | 'balanced';
+export interface Modifier { key: string; he: string; do: string[]; less: string[]; ev: 'S' | 'I' | 'C' }
+
+export function modifiersFor(p: { heightCm?: number; cuts: CutSet[]; torso?: Torso; shoulders?: Shoulders; neck?: Neck; plus?: boolean; fullBust?: boolean }): Modifier[] {
+  const fem = (p.cuts[0] ?? 'fem') === 'fem';
+  const out: Modifier[] = [];
+  const h = p.heightCm;
+  if (h && h < (fem ? 160 : 170)) out.push({ key: 'petite', he: 'גובה נמוך', ev: 'S',
+    do: ['מותן גבוהה (לא גבוהה במיוחד)', 'צבע אחד או גוונים קרובים מכף רגל ועד ראש', 'ז׳קטים קצרים או עד המותן', 'נעליים בצבע המכנס', ...(fem ? [] : ['מכנס בלי קפל בתחתית או עם קפל קטן'])],
+    less: ['מותן נמוכה', 'מותן גבוהה במיוחד', 'פריטים ענקיים שבולעים את הגוף'] });
+  if (h && h >= (fem ? 175 : 185)) out.push({ key: 'tall', he: 'גובה גבוה', ev: 'S',
+    do: ['מידי ומקסי', 'אוברולים', 'חלוקת צבעים בין חלק עליון לתחתון', 'שכבות באורך הירך', 'חגורה מעט מעל קו המותן'], less: ['שמלות אוברסייז בלי צורה'] });
+  if (p.torso === 'long') out.push({ key: 'longTorso', he: 'פלג גוף עליון ארוך', ev: 'S', do: ['מותן גבוהה', 'ז׳קטים קצרים', 'קו מותן אימפריה'], less: ['מותן נמוכה'] });
+  if (p.torso === 'short') out.push({ key: 'shortTorso', he: 'פלג גוף עליון קצר', ev: 'S', do: ['מותן בינונית או נמוכה', 'חולצות ארוכות יותר או מחוץ למכנס', 'צווארון וי או עגול', 'קו מותן נמוך'], less: ['מותן גבוהה במיוחד'] });
+  if (p.shoulders === 'broad') out.push({ key: 'broad', he: 'כתפיים רחבות', ev: 'S', do: ['ז׳קטים לא מובנים', 'צווארונים פשוטים'], less: ['כריות כתפיים', 'צווארונים רחבים', 'שרוולים נפוחים'] });
+  if (p.shoulders === 'narrow') out.push({ key: 'narrow', he: 'כתפיים צרות', ev: 'S', do: ['כתף מובנית', 'דשים וצווארונים רחבים', 'גולף'], less: [] });
+  if (p.plus) out.push({ key: 'plus', he: 'מידות גדולות', ev: 'S', do: ['פריטים מחויטים', 'הגדרת מותן רכה, לא לוחצת', 'מעטפת, A ופפלום', 'בלייזר קצר בכפתור אחד', 'קווים אנכיים בגוונים קרובים'], less: ['חגורה שלוחצת את המותן'] });
+  if (p.fullBust) out.push({ key: 'fullBust', he: 'חזה מלא', ev: 'I', do: ['צווארון וי, מעטפת או עגול רחב'], less: ['צווארון גבוה וצמוד', 'כיסים על החזה'] });
+  if (p.neck === 'short') out.push({ key: 'shortNeck', he: 'צוואר קצר', ev: 'S', do: ['צווארון וי, עגול רחב, מרובע או כתפיים חשופות', 'צווארון פתוח', 'שרשרת ארוכה'], less: ['צווארון גבוה', 'גולף', 'פפיונים גדולים ליד הצוואר'] });
+  if (p.neck === 'long') out.push({ key: 'longNeck', he: 'צוואר ארוך', ev: 'S', do: ['צווארון עגול', 'גולף', 'צווארון נשפך', 'צ׳וקר וצעיפים'], less: [] });
+  return out;
+}
+
+// ---------- face shape (a tiebreaker, not a rule) ----------
+export type FaceShape = 'oval' | 'round' | 'square' | 'heart' | 'diamond' | 'oblong';
+export const FACES: { key: FaceShape; he: string; looks: string; frames: string; earrings: string; necklines: string; hats: string; ev: 'S' | 'I' | 'C' }[] = [
+  { key: 'oval', he: 'אובלית', looks: 'מעט ארוכה מרחבה, לסת מעוגלת', frames: 'כמעט הכול; מלבן רחב במיוחד יפה', earrings: 'כמעט הכול', necklines: 'כמעט הכול', hats: 'כמעט הכול', ev: 'S' },
+  { key: 'round', he: 'עגולה', looks: 'אורך ורוחב דומים, לסת מעוגלת', frames: 'מרובעות או מלבניות', earrings: 'חישוקים מוארכים ועגילים נופלים', necklines: 'וי, עגול רחב, מרובע; פחות צווארון גבוה', hats: 'כובע עם כתר גבוה; פחות כובע עגול', ev: 'C' },
+  { key: 'square', he: 'מרובעת', looks: 'מצח, עצמות לחיים ולסת ברוחב דומה, לסת חדה', frames: 'עגולות או אובליות', earrings: 'חישוקים, אליפסות, עגילים נופלים', necklines: 'צווארון לב ומעוגל; פחות זוויות חדות', hats: 'שוליים של 5 ס״מ ויותר, כתר בינוני', ev: 'S' },
+  { key: 'heart', he: 'לב', looks: 'מצח רחב, סנטר צר', frames: 'אובליות, מלבן רך, טייסים', earrings: 'טיפות ונברשות; פחות צמודים', necklines: 'כמעט הכול', hats: 'כובע גרב רפוי, פדורה', ev: 'S' },
+  { key: 'diamond', he: 'יהלום', looks: 'עצמות לחיים רחבות, מצח וסנטר צרים', frames: 'רוחב בחלק העליון, קימורים רכים', earrings: 'חישוקים ועגילים נופלים מעוגלים', necklines: 'כמעט הכול', hats: '—', ev: 'S' },
+  { key: 'oblong', he: 'מוארכת', looks: 'ארוכה בהרבה מרחבה, קווי צד ישרים', frames: 'מסגרות גבוהות או גדולות', earrings: 'עגילים נופלים קצרים, חישוקים קטנים, צמודים', necklines: 'צווארונים', hats: 'כתר נמוך ומעוגל, שוליים רחבים, כובע גרב נמוך', ev: 'I' }
+];
+export const FACE = Object.fromEntries(FACES.map(f => [f.key, f])) as Record<FaceShape, (typeof FACES)[number]>;
+
+// ---------- Kibbe (optional style identity) ----------
+export const KIBBE_NOTE = 'שיטת קיבי מחלקת אנשים לפי קווים חדים מול רכים ולפי אורך הקו האנכי. אין לה בסיס מחקרי, ויש בה הנחות על גובה ומגדר, אז היא כאן רק להשראה.';
 
 export const MEASURE_HELP: { key: keyof Measurements; he: string; how: string }[] = [
   { key: 'shoulders', he: 'כתפיים', how: 'היקף סביב החלק הרחב ביותר של הכתפיים' },

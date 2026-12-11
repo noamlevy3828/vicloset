@@ -31,7 +31,7 @@ export function EditItem({ id, back, notify }: { id: string; settings: Settings;
   useEffect(() => {
     db.items.get(id).then(it => {
       setItem(it ?? null);
-      if (it) setForm({ name: it.name, category: it.category, pattern: it.pattern, colors: it.colors, occasions: it.occasions, seasons: it.seasons });
+      if (it) setForm({ name: it.name, category: it.category, pattern: it.pattern, fabric: it.fabric, colors: it.colors, occasions: it.occasions, seasons: it.seasons });
     });
   }, [id]);
 

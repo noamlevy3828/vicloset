@@ -133,3 +133,33 @@ export function inPalette(hex: Hex, season: Season): 'best' | 'ok' | 'avoid' | '
   if (near(s.neutrals, 18) || isNeutral(hex)) return 'neutral';
   return 'ok';
 }
+
+// ---------- research layer (reports/מחקר סטיילינג למאגר הידע.md) ----------
+// Personal contrast target per season (S, Inside Out Style / Wardrobe app).
+export const SEASON_CONTRAST: Record<Season, 'low' | 'medium' | 'high'> = {
+  'light-spring': 'low', 'warm-spring': 'medium', 'bright-spring': 'high',
+  'light-summer': 'low', 'cool-summer': 'low', 'soft-summer': 'low',
+  'soft-autumn': 'low', 'warm-autumn': 'medium', 'deep-autumn': 'high',
+  'deep-winter': 'high', 'cool-winter': 'high', 'bright-winter': 'high'
+};
+
+/** Outfit contrast from the lightness gap between its pieces (bands S, thresholds I). */
+export function outfitContrast(hexes: Hex[]): 'low' | 'medium' | 'high' {
+  const Ls = hexes.map(h => lch(h).L);
+  const gap = Math.max(...Ls) - Math.min(...Ls);
+  return gap < 25 ? 'low' : gap <= 50 ? 'medium' : 'high';
+}
+
+export const COLOR_RULES: { he: string; ev: 'S' | 'I' | 'C' }[] = [
+  { he: 'עד שלושה צבעים בלוק, כולל נעליים. ארבעה זה לא בהכרח טעות.', ev: 'S' },
+  { he: '60/30/10: צבע מוביל על הפריט הגדול, צבע תומך, ונגיעה קטנה בתיק, בנעליים או בצעיף.', ev: 'S' },
+  { he: 'ג׳ינס, נייבי, בז׳, חום, אפור, שחור ולבן הם ניטרליים. גם זית, בורדו וירוק יער מתנהגים כמו ניטרליים כהים.', ev: 'I' },
+  { he: 'לא לשלב צבע עמום מאוד עם צבע עז מאוד, חוץ מנגיעה קטנה.', ev: 'I' },
+  { he: 'הפלטה האישית חשובה בעיקר ליד הפנים (חולצה, צעיף, צווארון). מתחת למותן אפשר להשתחרר.', ev: 'I' },
+  { he: 'ניגודיות הלוק כדאי שתתאים לניגודיות שלך: שיער, עור ועיניים עם הבדל גדול בבהירות אוהבים לוק עם ניגוד חזק, והבדל קטן אוהב גוונים קרובים.', ev: 'S' },
+  { he: 'אקססוריז יכולים להעלות את הניגודיות של לוק שקט.', ev: 'S' },
+  { he: 'כהה יותר, פחות רווי ופחות צבעים = רשמי יותר.', ev: 'I' }
+];
+
+export const COLOR_SCIENCE = 'שיטת 12 העונות היא מסורת של יועצות סטיילינג, ואין מחקר שמוכיח שהיא מנבאת אילו צבעים יחמיאו. מה שכן נמצא במחקר: לעור בהיר בחרו צופים גווני כחול, לעור שזוף גווני כתום־אדום, וצבע העיניים השפיע אפילו יותר מצבע העור. לכן כדאי להתייחס לעונה כהמלצה, ולתת למה שאוהבים להכריע.';
+export const OLIVE_NOTE = 'עור זיתי (נפוץ בארץ) הוא גוון ירקרק על פני השטח, לא תת־גוון. מתחתיו יכול להיות בסיס חם או קר, ולכן עור זיתי יכול להתאים לקיץ רך, לסתיו או לחורף. מבחן הוורידים לבד לא אמין, במיוחד בעור כהה או זיתי.';

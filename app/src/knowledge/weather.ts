@@ -18,6 +18,7 @@ export interface Weather {
   min: number;          // feels-like low today
   max: number;          // feels-like high today
   rain: number;         // max chance of rain today, %
+  humidity?: number;    // relative humidity now, %
   he: string;           // sky description
   estimated: boolean;   // true when we could not reach the service
   place: string;
@@ -41,7 +42,7 @@ export async function getWeather(p: Place): Promise<Weather> {
   if (cached && Date.now() - cached.at < 60 * 60 * 1000) return { ...cached.w, place: p.label };
   try {
     const url = `https://api.open-meteo.com/v1/forecast?latitude=${round(p.lat)}&longitude=${round(p.lon)}` +
-      '&current=apparent_temperature,weather_code&daily=apparent_temperature_max,apparent_temperature_min,precipitation_probability_max&timezone=auto&forecast_days=1';
+      '&current=apparent_temperature,weather_code,relative_humidity_2m&daily=apparent_temperature_max,apparent_temperature_min,precipitation_probability_max&timezone=auto&forecast_days=1';
     const r = await fetch(url);
     if (!r.ok) throw new Error(String(r.status));
     const d = await r.json();
@@ -50,6 +51,7 @@ export async function getWeather(p: Place): Promise<Weather> {
       min: Math.round(d.daily.apparent_temperature_min[0]),
       max: Math.round(d.daily.apparent_temperature_max[0]),
       rain: d.daily.precipitation_probability_max?.[0] ?? 0,
+      humidity: d.current.relative_humidity_2m,
       he: sky(d.current.weather_code),
       estimated: false,
       place: p.label
