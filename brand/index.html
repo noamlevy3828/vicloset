@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ViCloset brand book</title>
+<meta name="claude:search" content="ספר מותג בעברית לאפליקציית סטיילינג אישית בשם ViCloset. מציג את הלוגו ואייקון האפליקציה, פלטת צבעים ליום ולערב עם הסבר על פסיכולוגיית הצבעים, משמעות הצורות, טיפוגרפיה, טון דיבור, דוגמאות מסך וטוקנים לקוד. עיצוב בהיר בגווני חרסינה, חול וקורל, עם מצב כהה בגוון דיו. מדריך זהות חזותית (brand guidelines).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-premium: a fashion label's identity manual, calm and confident
+   IDEA the studio brand book: swatch cards, construction sheet, a fitting-room mirror, day and night
+   PICTURE the mark inside a sand mirror arch on porcelain; then the same screen by day and by night
+   COLOUR porcelain ground, sand surfaces, graphite ink, Vi coral accent, lilac only for visualisation; night = ink ground
+   TYPE Outfit for the Latin wordmark and figures, Heebo for all Hebrew
+   LAYOUT hero: text at the start side, arch at the end side; full-width sections; stacked below 600px */
+:root{color-scheme:light dark;
+--bg:light-dark(#FBF8F4,#17151C);
+--surface:light-dark(#FFFFFF,#211E27);
+--sand:light-dark(#EADFD0,#2A2631);
+--ink:light-dark(#2B2833,#F5EFE6);
+--muted:light-dark(#6B6573,#ACA6B4);
+--line:light-dark(#E6DCCD,#34303B);
+--coral:#FF6F59;
+--coral-tx:light-dark(#C23F2B,#FF8A73);
+--word:light-dark(#E5533D,#FF6F59);
+--lilac:light-dark(#D9CCFF,#C8B6FF)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Heebo,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,40px);font-weight:800}
+h3{font-size:20px;font-weight:700}
+p{margin:0}
+.lat{font-family:Outfit,Heebo,sans-serif;direction:ltr;unicode-bidi:isolate}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+.lead{color:var(--muted);max-width:62ch;margin-top:10px}
+.alt{background:var(--sand)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.word{font:700 clamp(56px,9vw,112px)/.95 Outfit,sans-serif;letter-spacing:-.035em}
+.word b{color:var(--word);font-weight:700}
+.tag{font-size:clamp(22px,2.6vw,30px);font-weight:700;margin-top:18px}
+.hero .sub{color:var(--muted);margin-top:12px;max-width:46ch}
+.why{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;padding:0;list-style:none}
+.why li{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;font-size:15px}
+.why .lat{font-weight:500}
+.why b{color:var(--coral-tx);font-weight:700}
+.stage{aspect-ratio:1/1;max-height:500px;width:100%}
+.stage svg{width:100%;height:100%}
+.arch{fill:var(--sand)}
+.vee{stroke:var(--ink)}
+.floor{stroke:var(--line)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-block:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;padding:8px max(5vw,16px);overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:999px;font-size:15px;font-weight:500}
+nav a:hover{background:var(--sand)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px 48px;align-items:end;margin-bottom:32px}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:start}
+.duo figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px}
+.duo figcaption{text-align:center;max-width:34ch}
+.duo figcaption b{display:block;font-size:18px}
+.duo figcaption span{color:var(--muted);font-size:15px}
+.mix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.mix div{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px}
+.mix b{display:block;font-size:17px;margin-bottom:4px}
+.mix span{color:var(--muted);font-size:15px}
+.phone{--f:#E6DFD5;--s:#FBF8F4;--t:#2B2833;--c:#FFFFFF;--m:#6B6573;--l:#EADFD0;--k:#F3ECE2;--sh:#2B2833;--on:#2B2833;--onT:#FBF8F4;
+background:var(--f);border-radius:40px;padding:12px;width:100%;max-width:300px}
+.phone.night{--f:#0E0D12;--s:#17151C;--t:#F5EFE6;--c:#211E27;--m:#ACA6B4;--l:#34303B;--k:#2A2631;--sh:#0E0D12;--on:#F5EFE6;--onT:#17151C}
+.screen{background:var(--s);color:var(--t);border-radius:30px;overflow:hidden;font-size:14px}
+.bar{display:flex;justify-content:space-between;padding:10px 20px 4px;font:600 12px Outfit,sans-serif;direction:ltr}
+.scr{padding:10px 16px 18px;display:flex;flex-direction:column;gap:12px}
+.scr .h{margin:0;font-size:21px;font-weight:800}
+.wx{display:flex;gap:6px;flex-wrap:wrap}
+.wx span{background:var(--c);border:1px solid var(--l);border-radius:999px;padding:6px 12px;font-size:12.5px}
+.wx .on{background:var(--on);color:var(--onT);border-color:var(--on)}
+.look{background:var(--c);border:1px solid var(--l);border-radius:20px;padding:10px;position:relative}
+.look svg{width:100%;height:auto;display:block}
+.look .bgk{fill:var(--k)}
+.look .shoe{fill:var(--sh)}
+.look .ai{position:absolute;top:14px;inset-inline-start:14px;background:#D9CCFF;color:#2B2833;font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px}
+.why2{font-size:13px;color:var(--m)}
+.btns{display:flex;gap:8px}
+.btn{flex:1;border:0;border-radius:999px;min-height:44px;font:700 15px Heebo,sans-serif;cursor:pointer}
+.btn.p{background:var(--coral);color:#2B2833}
+.btn.s{background:transparent;border:1.5px solid var(--t);color:var(--t)}
+.build{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.step svg{width:100%;height:auto;aspect-ratio:1/1;background:#F3ECE2;border-radius:14px}
+.step.final svg{background:#2B2833}
+.step p{font-size:15px;color:var(--muted)}
+.pal-h{font-size:22px;margin:8px 0 14px}
+.sw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-bottom:28px}
+.chip{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column}
+.chip .c{height:120px;padding:14px;display:flex;flex-direction:column;justify-content:space-between}
+.chip .c .lat{font-size:14px;font-weight:600}
+.chip .c strong{font-size:20px}
+.chip .t{padding:14px;display:flex;flex-direction:column;gap:6px;font-size:14.5px}
+.chip .t em{font-style:normal;font-weight:700}
+.chip .t span{color:var(--muted)}
+.ratio{display:flex;height:56px;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.ratio div{display:flex;align-items:center;padding:0 16px;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden}
+.note{margin-top:14px;font-size:15px;color:var(--muted)}
+.shapes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.shape{border-top:2px solid var(--ink);padding-top:16px;display:flex;flex-direction:column;gap:10px}
+.shape svg{width:88px;height:88px}
+.shape p{color:var(--muted);font-size:15px}
+.radii{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.radii div{width:92px;height:68px;background:var(--surface);border:1px solid var(--line);display:flex;align-items:flex-end;justify-content:center;padding:8px;font-size:13px;color:var(--muted)}
+.type{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.face{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.face .big{font-size:clamp(52px,7vw,84px);line-height:1;font-weight:700}
+.face p{color:var(--muted);font-size:15px}
+.scale{margin-top:16px;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--surface)}
+.scale div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;align-items:baseline;padding:14px 20px;border-top:1px solid var(--line)}
+.scale div:first-child{border-top:0}
+.scale small{color:var(--muted);font-size:13px;white-space:nowrap}
+.voice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pair{border:1px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:12px;background:var(--surface)}
+.pair .yes,.pair .no{border-radius:14px;padding:12px 14px;font-size:16px}
+.pair .yes{background:color-mix(in srgb,var(--coral) 16%,var(--surface))}
+.pair .no{background:var(--sand);color:var(--muted);text-decoration:line-through}
+.pair small{font-weight:700;font-size:13px;display:block;margin-bottom:2px}
+.traits{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.traits span{background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:999px;font-weight:500}
+.icons{display:flex;gap:22px;align-items:flex-end;flex-wrap:wrap;margin-bottom:28px}
+.icons figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;padding:0;margin:0 0 32px;list-style:none}
+.rules li{border-top:1px solid var(--line);padding-top:10px;font-size:15px;color:var(--muted)}
+.rules b{display:block;font-size:16px;color:var(--ink)}
+.usage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tile{border-radius:20px;aspect-ratio:16/10;padding:16px;display:flex;align-items:center;justify-content:center;gap:12px;font:700 28px Outfit,sans-serif;letter-spacing:-.03em}
+.tile svg{width:44px;height:44px;flex:none}
+.tile.x{position:relative;background:var(--surface);border:1px solid var(--line)}
+.tile.x::after{content:"";position:absolute;inset:0;border-radius:20px;background:linear-gradient(to top right,transparent calc(50% - 1.5px),var(--coral-tx) calc(50% - 1.5px),var(--coral-tx) calc(50% + 1.5px),transparent calc(50% + 1.5px))}
+.cap{font-size:14px;color:var(--muted);margin-top:8px}
+.code{position:relative}
+pre{direction:ltr;text-align:left;background:#17151C;color:#EDE6DC;border-radius:20px;padding:20px;overflow-x:auto;font:13.5px/1.6 ui-monospace,Consolas,monospace;margin:0}
+.copy{position:absolute;top:12px;right:12px;background:var(--coral);color:#2B2833;border:0;border-radius:999px;padding:8px 16px;min-height:36px;font:700 14px Heebo,sans-serif;cursor:pointer}
+.copy:focus-visible,.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--lilac);outline-offset:2px}
+.past{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.past div{border-radius:20px;padding:18px;font-size:15px}
+.past b{display:block;font-size:17px}
+footer{background:#17151C;color:#CFC8D6;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+@media(max-width:980px){.sw{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.build,.shapes{grid-template-columns:repeat(2,minmax(0,1fr))}.mix{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.sec-head,.type,.voice,.past{grid-template-columns:minmax(0,1fr)}.usage{grid-template-columns:minmax(0,1fr)}.sw{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{order:-1;max-height:280px}.rules{grid-template-columns:minmax(0,1fr)}.ratio div{padding:0 8px;font-size:13px}.duo{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.build,.shapes,.sw{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){#heroDot{animation:drop 1.1s cubic-bezier(.2,.9,.3,1.3) .2s both}}
+@keyframes drop{from{transform:translateY(-60px);opacity:0}to{transform:none;opacity:1}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="mark" viewBox="0 0 120 120">
+      <path d="M24 50 Q45 70 60 98 Q75 70 96 50" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="60" cy="28" r="14" fill="#FF6F59"/>
+    </symbol>
+    <symbol id="collage" viewBox="0 0 260 220">
+      <rect class="bgk" width="260" height="220" rx="14"/>
+      <path d="M40 40 L58 32 Q70 44 82 32 L100 40 L118 60 L106 72 L98 64 V128 H42 V64 L34 72 L22 60 Z" fill="#FFFFFF" stroke="#D9D1C5" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M58 32 Q70 52 82 32" fill="none" stroke="#D9D1C5" stroke-width="2"/>
+      <path d="M150 26 H198 L202 128 H182 L174 64 L166 128 H146 Z" fill="#3B4A6B" stroke="#2C3852" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M214 34 L232 30 L248 56 L240 120 H212 Z" fill="#B48A5A"/>
+      <path d="M214 34 L222 70 L212 120" fill="none" stroke="#8E6A42" stroke-width="2"/>
+      <path class="shoe" d="M40 176 Q42 158 60 160 L72 166 Q92 168 104 176 Q108 186 100 188 H44 Q36 186 40 176 Z"/>
+      <path class="shoe" d="M120 176 Q122 158 140 160 L152 166 Q172 168 184 176 Q188 186 180 188 H124 Q116 186 120 176 Z"/>
+      <circle cx="222" cy="172" r="16" fill="none" stroke="#B48A5A" stroke-width="5"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1 class="word lat" aria-label="ViCloset"><b>Vi</b>Closet</h1>
+      <p class="tag">רואים את הלוק לפני שלובשים אותו.</p>
+      <p class="sub">ספר המותג של ViCloset: הלוגו, הצבעים ליום ולערב, הצורות, הגופנים וטון הדיבור, ולמה בחרנו בכל אחד מהם.</p>
+      <ul class="why">
+        <li><span class="lat"><b>Vi</b>sual</span> · רואים את הלוק</li>
+        <li><span class="lat"><b>Vi</b>rtual</span> · ארון דיגיטלי</li>
+        <li><span class="lat"><b>V</b>-neck</span> · צווארון וי</li>
+        <li><span class="lat"><b>Vie</b></span> · ״חיים״ בצרפתית</li>
+      </ul>
+    </div>
+    <div class="stage">
+      <svg viewBox="0 0 400 400" role="img" aria-label="סמל ViCloset בתוך קשת של מראה">
+        <path class="arch" d="M70 380 V170 A130 130 0 0 1 330 170 V380 Z"/>
+        <path d="M92 380 V172 A108 108 0 0 1 308 172 V380" fill="none" stroke="#B9A5FF" stroke-opacity=".6" stroke-width="2" stroke-dasharray="2 7"/>
+        <path class="vee" d="M118 210 Q168 258 200 330 Q232 258 282 210" fill="none" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+        <g id="heroDot"><circle cx="200" cy="146" r="34" fill="#FF6F59"/></g>
+        <path class="floor" d="M40 380 H360" stroke-width="2"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<nav aria-label="פרקים"><div class="scroll">
+  <a href="#day-night">יום ולילה</a><a href="#logo">לוגו</a><a href="#colors">צבעים</a><a href="#shapes">צורות</a><a href="#type">טיפוגרפיה</a><a href="#voice">טון דיבור</a><a href="#icon">אייקון ושימוש</a><a href="#tokens">טוקנים</a>
+</div></nav>
+
+<section class="band alt" id="day-night"><div class="wrap">
+  <div class="sec-head">
+    <h2>בהיר ביום, דיו בערב</h2>
+    <p class="lead">השילוב בין שתי האופציות: הממשק הבהיר של אופציה ב׳ הוא ברירת המחדל, ומצב כהה לוקח את הדיו של אופציה א׳. האייקון כהה, כדי שיבלוט על כל מסך בית. צבע ההדגשה זהה בשני המצבים, קורל שנמצא באמצע בין האדום של א׳ לאפרסק של ב׳.</p>
+  </div>
+  <div class="duo">
+    <figure>
+      <div class="phone" aria-label="מסך הלוק של היום במצב בהיר">
+        <div class="screen">
+          <div class="bar"><span>08:12</span><span>●●● 5G</span></div>
+          <div class="scr">
+            <p class="h">הלוק של היום</p>
+            <div class="wx"><span class="on">עבודה</span><span>יום יום</span><span>ערב</span><span class="lat">24° ☀</span></div>
+            <div class="look"><span class="ai">הדמיה</span><svg viewBox="0 0 260 220" aria-label="קולאז׳ של חולצה לבנה, ג׳ינס כהה, ז׳קט קאמל ונעליים"><use href="#collage"/></svg></div>
+            <p class="why2">חולצה לבנה, ג׳ינס כהה וז׳קט קאמל: בסיס נקי עם שכבה חמה לבוקר.</p>
+            <div class="btns"><button class="btn p" type="button">ללבוש את זה</button><button class="btn s" type="button">עוד אפשרות</button></div>
+          </div>
+        </div>
+      </div>
+      <figcaption><b>יום · ברירת המחדל</b><span>רגוע ואוורירי, ונותן לתמונות הבגדים את רוב תשומת הלב.</span></figcaption>
+    </figure>
+    <figure>
+      <div class="phone night" aria-label="מסך הלוק של היום במצב כהה">
+        <div class="screen">
+          <div class="bar"><span>20:40</span><span>●●● 5G</span></div>
+          <div class="scr">
+            <p class="h">הלוק לערב</p>
+            <div class="wx"><span>עבודה</span><span>יום יום</span><span class="on">ערב</span><span class="lat">19° ☾</span></div>
+            <div class="look"><span class="ai">הדמיה</span><svg viewBox="0 0 260 220" aria-label="קולאז׳ של חולצה לבנה, ג׳ינס כהה, ז׳קט קאמל ונעליים"><use href="#collage"/></svg></div>
+            <p class="why2">אותו בסיס, והז׳קט נשאר עליך כשמתקרר.</p>
+            <div class="btns"><button class="btn p" type="button">ללבוש את זה</button><button class="btn s" type="button">עוד אפשרות</button></div>
+          </div>
+        </div>
+      </div>
+      <figcaption><b>ערב · מצב כהה</b><span>נעים לעיניים בחושך, ומחזיר את האופי הדרמטי של אופציה א׳.</span></figcaption>
+    </figure>
+  </div>
+  <div class="mix">
+    <div><b>מאופציה ב׳</b><span>הבסיס הבהיר (חרסינה וחול), הגרפיט לטקסט והתחושה הרגועה.</span></div>
+    <div><b>מאופציה א׳</b><span>הדיו למצב הכהה, האייקון הכהה ותחושת מותג האופנה.</span></div>
+    <div><b>חדש</b><span>קורל אחד לשני המצבים, ולילך רק כשמשהו מוצג כהדמיה.</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="logo"><div class="wrap">
+  <div class="sec-head">
+    <h2>סמל אחד, שלושה סיפורים</h2>
+    <p class="lead">הסמל מחבר שלושה דברים מעולם הארון: קולב, צווארון וי ואדם. כשמחברים ביניהם יוצאת גם האות V של השם. הנקודה הקורל היא האדם שלובש את הבגדים, וגם הנקודה של ה־i.</p>
+  </div>
+  <div class="build">
+    <div class="step">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 36 Q60 22 70 22 Q80 22 79 31 Q78 38 60 44 L22 86 H98 Z" fill="none" stroke="#2B2833" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      <h3>הקולב</h3><p>הופכים אותו, והמשולש נפתח כמו V. הוו נהיה עיגול.</p>
+    </div>
+    <div class="step">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M38 24 L22 34 L10 54 L26 62 L32 52 V102 H88 V52 L94 62 L110 54 L98 34 L82 24 Q72 30 60 50 Q48 30 38 24 Z" fill="#EADFD0" stroke="#2B2833" stroke-width="4" stroke-linejoin="round"/><path d="M40 26 Q50 36 60 52 Q70 36 80 26" fill="none" stroke="#2B2833" stroke-width="5" stroke-linecap="round"/></svg>
+      <h3>צווארון וי</h3><p>גזרה שמאריכה את הקו ומחמיאה לכמעט כל מבנה גוף.</p>
+    </div>
+    <div class="step">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="30" r="13" fill="#2B2833"/><path d="M28 54 Q46 66 60 92 Q74 66 92 54" fill="none" stroke="#2B2833" stroke-width="5" stroke-linecap="round"/><path d="M28 54 V104 M92 54 V104" stroke="#2B2833" stroke-width="2" stroke-dasharray="3 5"/></svg>
+      <h3>האדם</h3><p>ראש מעל כתפיים. המשתמש תמיד במרכז.</p>
+    </div>
+    <div class="step final">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#mark" color="#FBF8F4"/></svg>
+      <h3>הסמל</h3><p>קווים עגולים ועבים, שקריאים גם כאייקון בגודל 24 פיקסלים.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band alt" id="colors"><div class="wrap">
+  <div class="sec-head">
+    <h2>ממשק שקט, כדי שהבגדים יהיו הצבע</h2>
+    <p class="lead">התמונות של הבגדים שלך מביאות למסך את רוב הצבע. לכן הממשק בנוי על גוונים שקטים שלא מתחרים בבגדים ולא משנים את הגוון שלהם. הקורל מופיע רק במקום שבו צריך לפעול.</p>
+  </div>
+  <h3 class="pal-h">יום · ברירת המחדל</h3>
+  <div class="sw" id="swDay"></div>
+  <h3 class="pal-h">ערב · מצב כהה</h3>
+  <div class="sw" id="swNight"></div>
+  <div class="ratio" aria-label="יחס שימוש בצבעים במצב היום">
+    <div style="flex:60;background:#FBF8F4;color:#2B2833">חרסינה 60%</div>
+    <div style="flex:25;background:#EADFD0;color:#2B2833">חול 25%</div>
+    <div style="flex:10;background:#2B2833;color:#FBF8F4">גרפיט 10%</div>
+    <div style="flex:4;background:#FF6F59"></div>
+    <div style="flex:1;background:#D9CCFF"></div>
+  </div>
+  <p class="note">כלל 60/30/10 מעולם הסטיילינג: בסיס, משלים ואקסנט. <b>נגישות:</b> על קורל כותבים תמיד בגרפיט (יחס ניגודיות 5.3:1). כשקורל משמש לטקסט קטן על רקע בהיר, משתמשים בגוון הכהה שלו, <span class="lat">#C23F2B</span>.</p>
+</div></section>
+
+<section class="band" id="shapes"><div class="wrap">
+  <div class="sec-head">
+    <h2>צורות רכות עם כיוון ברור</h2>
+    <p class="lead">צורות עגולות נתפסות כבטוחות וידידותיות, וצורות עם כיוון משדרות החלטיות. ViCloset משלבת את שתיהן: חברה עם טעם טוב שגם יודעת להחליט.</p>
+  </div>
+  <div class="shapes">
+    <div class="shape"><svg viewBox="0 0 88 88" aria-hidden="true"><circle cx="44" cy="44" r="30" fill="#FF6F59"/></svg><h3>עיגול</h3><p>האדם, שלמות וקהילה. משמש לאווטאר, לכפתורים צפים ולתגיות.</p></div>
+    <div class="shape"><svg viewBox="0 0 88 88" aria-hidden="true"><path d="M16 22 Q32 38 44 70 Q56 38 72 22" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"/></svg><h3>V</h3><p>כיוון, ביטחון ותנועה כלפי מעלה, כמו ידיים מורמות בניצחון. מופיע בחצים ובסימוני אישור.</p></div>
+    <div class="shape"><svg viewBox="0 0 88 88" aria-hidden="true"><path d="M18 82 V42 A26 26 0 0 1 70 42 V82 Z" fill="#D9CCFF"/></svg><h3>קשת</h3><p>המראה ודלת הארון: שער לשינוי. זו המסגרת של ההדמיה ושל התמונה שלך.</p></div>
+    <div class="shape"><svg viewBox="0 0 88 88" aria-hidden="true"><rect x="12" y="18" width="64" height="52" rx="16" fill="none" stroke="currentColor" stroke-width="5"/></svg><h3>פינות מעוגלות</h3><p>בלי פינות חדות בממשק. כרטיסים, כפתורים ושדות מקבלים רדיוס קבוע.</p></div>
+  </div>
+  <div class="radii" aria-label="רדיוסים">
+    <div style="border-radius:8px">8 · שדה</div><div style="border-radius:16px">16 · כרטיס</div><div style="border-radius:28px">28 · מסך</div><div style="border-radius:999px">מלא · כפתור</div>
+  </div>
+</div></section>
+
+<section class="band alt" id="type"><div class="wrap">
+  <div class="sec-head">
+    <h2>שני גופנים, שפה אחת</h2>
+    <p class="lead">Outfit משמש לשם המותג ולמספרים: גאומטרי, עגול ומודרני, וגם השם שלו מתאים. Heebo משמש לכל הטקסט העברי: נקי, קריא במסכים קטנים ובעל משקלים רבים. שני הגופנים חינמיים ב־Google Fonts.</p>
+  </div>
+  <div class="type">
+    <div class="face"><div class="big lat">Aa 24°</div><h3 class="lat">Outfit</h3><p>שם המותג, טמפרטורות, מידות ומספרים. משקלים 500 עד 700.</p></div>
+    <div class="face"><div class="big" style="font-weight:800">אבג</div><h3>Heebo</h3><p>כותרות במשקל 800, גוף טקסט במשקל 400, כפתורים במשקל 700.</p></div>
+  </div>
+  <div class="scale">
+    <div><small>כותרת · 36</small><span style="font-size:36px;font-weight:800;line-height:1.1">הלוק של היום</span></div>
+    <div><small>משנה · 22</small><span style="font-size:22px;font-weight:700">ערב עם חברים, 19°</span></div>
+    <div><small>גוף · 17</small><span style="font-size:17px">הג׳ינס הכהה עם החולצה הלבנה יוצר ניגוד נקי, והז׳קט מוסיף שכבה לקראת הערב.</span></div>
+    <div><small>תווית · 13</small><span style="font-size:13px;color:var(--muted)">נלבש לאחרונה לפני 12 ימים</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="voice"><div class="wrap">
+  <div class="sec-head">
+    <h2>מדברים כמו חברה עם טעם טוב</h2>
+    <p class="lead">לא מוכרת בחנות ולא שופטת. ViCloset מחמיאה, קצרה ומדויקת, ואף פעם לא מעירה על הגוף. המטרה היא שתצא מהבית בביטחון, לא עם רגשות אשם.</p>
+  </div>
+  <div class="traits"><span>מעודדת</span><span>מדויקת</span><span>קלילה</span><span>מכבדת כל גוף</span></div>
+  <div class="voice">
+    <div class="pair"><h3>מדגישים, לא מסתירים</h3><div class="yes"><small>כן</small>הכחול הזה מבליט את העיניים.</div><div class="no"><small>לא</small>החולצה הזאת מסתירה את הבטן.</div></div>
+    <div class="pair"><h3>קצר ושימושי</h3><div class="yes"><small>כן</small>24° ושמש. חולצת פשתן וג׳ינס בהיר.</div><div class="no"><small>לא</small>על פי ניתוח תנאי מזג האוויר הצפויים היום, מומלץ לבחור בבדים נושמים.</div></div>
+    <div class="pair"><h3>מסבירים את ההיגיון</h3><div class="yes"><small>כן</small>בז׳ וזית יושבים טוב יחד, כי שניהם גוונים חמים ואדמתיים.</div><div class="no"><small>לא</small>הלוק הזה מתאים לך.</div></div>
+    <div class="pair"><h3>פנייה לפי בחירה</h3><div class="yes"><small>כן</small>בהרשמה בוחרים לשון פנייה: זכר, נקבה או רבים. עד הבחירה מנסחים בלשון כללית: ״מה לובשים היום?״</div><div class="no"><small>לא</small>להניח את המגדר לפי השם או לפי התמונה.</div></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="icon"><div class="wrap">
+  <div class="sec-head">
+    <h2>אייקון ושימוש בלוגו</h2>
+    <p class="lead">האייקון כהה, כי אייקון בהיר נעלם במסך בית בהיר. מסביב ללוגו משאירים שטח ריק ברוחב הנקודה הקורל לפחות. גודל מינימלי: 24 פיקסלים לסמל לבד, ו־96 פיקסלים לסמל עם השם.</p>
+  </div>
+  <div class="icons" aria-label="אייקון האפליקציה בגדלים שונים">
+    <figure><svg width="96" height="96" viewBox="0 0 120 120"><rect width="120" height="120" rx="27" fill="#2B2833"/><use href="#mark" x="18" y="18" width="84" height="84" color="#FBF8F4"/></svg>מסך הבית</figure>
+    <figure><svg width="60" height="60" viewBox="0 0 120 120"><rect width="120" height="120" rx="27" fill="#2B2833"/><use href="#mark" x="18" y="18" width="84" height="84" color="#FBF8F4"/></svg>הגדרות</figure>
+    <figure><svg width="40" height="40" viewBox="0 0 120 120"><rect width="120" height="120" rx="27" fill="#2B2833"/><use href="#mark" x="18" y="18" width="84" height="84" color="#FBF8F4"/></svg>התראות</figure>
+    <figure><svg width="24" height="24" viewBox="0 0 120 120"><rect width="120" height="120" rx="27" fill="#2B2833"/><use href="#mark" x="14" y="14" width="92" height="92" color="#FBF8F4"/></svg>24 פיקסלים</figure>
+    <figure><svg width="60" height="60" viewBox="0 0 120 120"><rect width="120" height="120" rx="27" fill="#EADFD0"/><use href="#mark" x="18" y="18" width="84" height="84" color="#2B2833"/></svg>מסך פתיחה</figure>
+  </div>
+  <ul class="rules">
+    <li><b>תמונות בגדים</b>על רקע לבן או אפור ניטרלי, אחרי הסרת רקע. אף פעם לא על חול, כדי לא לשנות את הגוון.</li>
+    <li><b>הדמיה ו־AI</b>תגית לילך ומסגרת קשת, כדי שתמיד יהיה ברור מה אמיתי ומה הדמיה.</li>
+    <li><b>פעולה אחת בכל מסך</b>רק כפתור קורל אחד. שאר הכפתורים בקו מתאר.</li>
+    <li><b>מצב כהה</b>עובר אוטומטית לפי הגדרות הטלפון, ואפשר לקבוע אותו ידנית.</li>
+  </ul>
+  <div class="usage">
+    <div><div class="tile lat" style="background:#FBF8F4;color:#2B2833;border:1px solid #E6DCCD"><svg viewBox="0 0 120 120"><use href="#mark" color="#2B2833"/></svg><span>ViCloset</span></div><p class="cap">ראשי: על חרסינה או על לבן</p></div>
+    <div><div class="tile lat" style="background:#17151C;color:#F5EFE6"><svg viewBox="0 0 120 120"><use href="#mark" color="#F5EFE6"/></svg><span>ViCloset</span></div><p class="cap">על דיו, במצב כהה</p></div>
+    <div><div class="tile x lat"><svg viewBox="0 0 120 120" style="transform:scaleX(1.5)"><use href="#mark" color="#8A8492"/></svg><span style="color:#C23F2B">ViCloset</span></div><p class="cap">לא: למתוח, לצבוע מחדש או לשים על תמונה עמוסה</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="tokens"><div class="wrap">
+  <div class="sec-head">
+    <h2>טוקנים לקוד</h2>
+    <p class="lead">אלה המשתנים שהאפליקציה תשתמש בהם. כל צבע, רדיוס וגופן באפליקציה מגיעים מהרשימה הזו.</p>
+  </div>
+  <div class="code">
+    <button class="copy" type="button" id="copy">העתקה</button>
+<pre id="tok">:root {
+  /* day (default) */
+  --vc-bg:       #FBF8F4;  /* porcelain, 60% */
+  --vc-surface:  #FFFFFF;  /* cards, garment photo backdrop */
+  --vc-sand:     #EADFD0;  /* secondary surfaces, 25% */
+  --vc-ink:      #2B2833;  /* graphite: text, mark, icon */
+  --vc-muted:    #6B6573;
+  --vc-line:     #E6DCCD;
+  --vc-coral:    #FF6F59;  /* primary action, the dot */
+  --vc-coral-tx: #C23F2B;  /* coral as small text on light */
+  --vc-lilac:    #D9CCFF;  /* visualisation and AI only */
+
+  /* type */
+  --vc-font-brand: "Outfit", sans-serif;
+  --vc-font-ui:    "Heebo", sans-serif;
+
+  /* radius */
+  --vc-r-field: 8px;
+  --vc-r-card:  16px;
+  --vc-r-sheet: 28px;
+  --vc-r-pill:  999px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --vc-bg:       #17151C;  /* ink */
+    --vc-surface:  #211E27;
+    --vc-sand:     #2A2631;
+    --vc-ink:      #F5EFE6;  /* linen text */
+    --vc-muted:    #ACA6B4;
+    --vc-line:     #34303B;
+    --vc-coral-tx: #FF8A73;
+    --vc-lilac:    #C8B6FF;
+  }
+}</pre>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h3 class="pal-h">מאיפה הגענו</h3>
+  <div class="past">
+    <div style="background:#17151C;color:#F5EFE6"><b>אופציה א׳ · ערב</b>דיו כבסיס, פשתן וקורל חזק. דרמטית ואופנתית. נשארה כמצב הכהה וכאייקון.</div>
+    <div style="background:#FBF8F4;color:#2B2833;border:1px solid #E6DCCD"><b>אופציה ב׳ · אור יום</b>חרסינה, חול, גרפיט ואפרסק. רגועה ונקייה. היא הבסיס של המותג.</div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <span class="lat" style="font-weight:700;font-size:22px;color:#F5EFE6"><span style="color:#FF6F59">Vi</span>Closet</span>
+  <span>ספר מותג · גרסה 2 · דצמבר 2026</span>
+</div></footer>
+
+<script>
+{
+  const day=[
+    {n:'חרסינה',en:'Porcelain',hex:'#FBF8F4',fg:'#2B2833',role:'60% · רקע ראשי',psy:'ניקיון, פתיחות ואוויר. חם מספיק כדי להיות נעים בבוקר, וניטרלי מספיק כדי לא לשנות את גוון הבגדים.'},
+    {n:'חול',en:'Sand',hex:'#EADFD0',fg:'#2B2833',role:'25% · משטחים וקווים',psy:'חום טבעי ויציבות. מזכיר פשתן, כותנה ועור, ומפריד בין משטחים בעדינות.'},
+    {n:'גרפיט',en:'Graphite',hex:'#2B2833',fg:'#FBF8F4',role:'10% · טקסט, סמל ואייקון',psy:'רציני ובטוח, אבל רך יותר משחור מלא. עמוד השדרה של הפלטה.'},
+    {n:'קורל',en:'Vi Coral',hex:'#FF6F59',fg:'#2B2833',role:'4% · פעולה ראשית והנקודה',psy:'אנרגיה, אופטימיות וחום. דוחף לפעולה בלי לחץ, ולא נתפס כצבע "של בנים" או "של בנות".'},
+    {n:'לילך',en:'Mirror Lilac',hex:'#D9CCFF',fg:'#2B2833',role:'1% · הדמיה ו־AI בלבד',psy:'דמיון ותחושה של קסם. מסמן את הרגעים שבהם האפליקציה מדמיינת בשבילך.'}
+  ];
+  const night=[
+    {n:'דיו',en:'Ink',hex:'#17151C',fg:'#F5EFE6',role:'רקע ראשי בערב',psy:'סמכות ותחכום, כמו "השמלה השחורה הקטנה". נח לעיניים בחושך.'},
+    {n:'משטח',en:'Surface',hex:'#211E27',fg:'#F5EFE6',role:'כרטיסים',psy:'שכבה אחת מעל הדיו, כדי ליצור עומק בלי קווים חזקים.'},
+    {n:'פשתן',en:'Linen',hex:'#F5EFE6',fg:'#17151C',role:'טקסט וסמל',psy:'לבן חם שלא מסנוור, כמו בד טבעי.'},
+    {n:'קורל',en:'Vi Coral',hex:'#FF6F59',fg:'#17151C',role:'פעולה ראשית',psy:'אותו קורל בדיוק, כדי שהמותג ירגיש אחד בשני המצבים.'},
+    {n:'לילך',en:'Mirror Lilac',hex:'#C8B6FF',fg:'#17151C',role:'הדמיה ו־AI',psy:'מעט כהה יותר מביום, כדי לא לבהוק על רקע כהה.'}
+  ];
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const chip=c=>`<div class="chip"><div class="c" style="background:${c.hex};color:${c.fg}"><span class="lat">${esc(c.en)} · ${c.hex}</span><strong>${esc(c.n)}</strong></div><div class="t"><em>${esc(c.role)}</em><span>${esc(c.psy)}</span></div></div>`;
+  document.getElementById('swDay').innerHTML=day.map(chip).join('');
+  document.getElementById('swNight').innerHTML=night.map(chip).join('');
+  const b=document.getElementById('copy');
+  b.addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText(document.getElementById('tok').textContent);b.textContent='הועתק';}
+    catch(e){b.textContent='סמנו והעתיקו ידנית';}
+    setTimeout(()=>{b.textContent='העתקה'},1800);
+  });
+}
+</script>
+</body>
+</html>
